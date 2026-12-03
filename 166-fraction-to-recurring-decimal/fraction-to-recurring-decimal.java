@@ -7,45 +7,45 @@ class Solution {
             return "0";
         }
 
-        StringBuilder result = new StringBuilder();
+        StringBuilder sb = new StringBuilder();
 
-        // Check negative sign
         if ((numerator < 0) ^ (denominator < 0)) {
-            result.append("-");
+            sb.append("-");
         }
 
         long num = Math.abs((long) numerator);
         long den = Math.abs((long) denominator);
 
-        // Integer part
-        result.append(num / den);
+        sb.append(num / den);
 
         long remainder = num % den;
 
         if (remainder == 0) {
-            return result.toString();
+            return sb.toString();
         }
 
-        result.append(".");
+        sb.append(".");
 
         HashMap<Long, Integer> map = new HashMap<>();
 
         while (remainder != 0) {
 
             if (map.containsKey(remainder)) {
-                int position = map.get(remainder);
-                result.insert(position, "(");
-                result.append(")");
+                int index = map.get(remainder);
+                sb.insert(index, "(");
+                sb.append(")");
                 break;
             }
 
-            map.put(remainder, result.length());
+            map.put(remainder, sb.length());
 
             remainder *= 10;
-            result.append(remainder / den);
+
+            sb.append(remainder / den);
+
             remainder %= den;
         }
 
-        return result.toString();
+        return sb.toString();
     }
 }
